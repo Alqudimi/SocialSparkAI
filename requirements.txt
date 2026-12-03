@@ -2,7 +2,7 @@ fastapi==0.115.0
 uvicorn[standard]==0.32.0
 sqlalchemy==2.0.36
 pydantic-settings==2.6.1
-pydantic[email]==2.10.3
+pydantic[email]==2.14.4
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.20
@@ -12,7 +12,7 @@ fastapi==0.115.0
 google-generativeai==0.8.3
 passlib[bcrypt]==1.7.4
 psycopg2-binary==2.9.10
-pydantic[email]==2.10.3
+pydantic[email]==2.14.4
 pydantic-settings==2.6.1
 python-jose[cryptography]==3.3.0
 python-multipart==0.0.20
