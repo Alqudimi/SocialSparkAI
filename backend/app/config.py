@@ -7,6 +7,11 @@ class Settings(BaseSettings):
     secret_key: str = Field(default_factory=lambda: os.getenv("SESSION_SECRET", "your-secret-key-change-in-production"))
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 60 * 24 * 7
+    cors_origins: str = Field(
+        default_factory=lambda: os.getenv(
+            "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+        )
+    )
     gemini_api_key: str = Field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
     
     # X/Twitter API credentials
@@ -27,6 +32,11 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
+
+    def get_cors_origins(self) -> list[str]:
+        """Return normalized, explicit browser origins for the CORS allowlist."""
+        origins = [origin.strip().rstrip("/") for origin in self.cors_origins.split(",")]
+        return [origin for origin in origins if origin and origin != "*"]
 
     def validate_config(self):
         if not self.database_url:

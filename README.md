@@ -35,4 +35,10 @@ If the scripts are not executable, run `chmod +x start_backend.sh start_app.sh` 
 
 ## Configuration and security
 
-Use environment variables for API keys and database credentials. Restrict CORS and authentication settings before exposing the backend publicly.
+Use environment variables for API keys and database credentials. The API uses an explicit CORS allowlist rather than a wildcard. For local development, the default origins are `http://localhost:5173` and `http://127.0.0.1:5173`; configure production origins as a comma-separated `CORS_ORIGINS` value, for example:
+
+```bash
+CORS_ORIGINS=https://app.example.com,https://admin.example.com
+```
+
+Trailing slashes and empty entries are normalized, and `*` is ignored so a permissive wildcard cannot be enabled accidentally while credentials are allowed. Restrict CORS and authentication settings before exposing the backend publicly.
